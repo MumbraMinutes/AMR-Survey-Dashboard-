@@ -1,0 +1,1728 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f2a4a" />
+  <title>AMR AWARENESS — Public Awareness Survey</title>
+  <style>
+    :root {
+      --navy: #0f2a4a;
+      --navy-2: #193f6d;
+      --teal: #0d9488;
+      --teal-dark: #0f766e;
+      --teal-soft: #e6f7f5;
+      --bg: #f3f7fb;
+      --surface: #ffffff;
+      --text: #10233a;
+      --muted: #52657a;
+      --border: #d5e1ec;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --shadow: 0 10px 28px rgba(15, 42, 74, 0.08);
+      --radius: 16px;
+      --tap: 52px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", "Noto Sans Bengali", "Noto Sans Gujarati", "Noto Sans Malayalam", "Noto Sans Tamil", "Noto Sans Telugu", "Noto Sans Kannada", sans-serif;
+      line-height: 1.5;
+      -webkit-tap-highlight-color: transparent;
+      overflow-x: hidden;
+    }
+
+    /* Compact Sticky Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(15, 42, 74, 0.96);
+      backdrop-filter: blur(10px);
+      color: #fff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 8px 14px;
+    }
+
+    .header-top {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 40px;
+    }
+
+    .shield-wrap {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: rgba(13, 148, 136, 0.22);
+      border: 1px solid rgba(94, 234, 212, 0.4);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .shield-pulse {
+      position: absolute;
+      inset: -3px;
+      border-radius: 11px;
+      border: 1.5px solid rgba(45, 212, 191, 0.55);
+      animation: pulseRing 2.8s ease-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      70% { transform: scale(1.16); opacity: 0; }
+      100% { transform: scale(1.16); opacity: 0; }
+    }
+
+    .brand-text { min-width: 0; flex: 1; }
+    .brand-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      line-height: 1.15;
+    }
+    .brand-sub {
+      font-size: 0.7rem;
+      color: #cbd5e1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.25;
+    }
+
+    .header-lang-bar {
+      max-width: 860px;
+      margin: 6px auto 0;
+      display: none;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .header-lang-bar::-webkit-scrollbar { display: none; }
+    .app-header.in-survey .header-lang-bar { display: flex; }
+
+    .lang-pill {
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #e2e8f0;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.15s ease;
+    }
+    .lang-pill:active { transform: scale(0.95); }
+    .lang-pill.active {
+      background: var(--teal);
+      border-color: #5eead4;
+      color: #fff;
+    }
+
+    /* Progress Bar */
+    .progress-strip {
+      max-width: 860px;
+      margin: 12px auto 0;
+      padding: 0 14px;
+      display: none;
+    }
+    .progress-strip.visible { display: block; }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .progress-track {
+      height: 8px;
+      background: #dce7f2;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--navy-2), var(--teal));
+      border-radius: 999px;
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 14px 14px 116px;
+    }
+
+    /* Welcome Poster Stage */
+    .poster-stage {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .poster-frame {
+      position: relative;
+      width: 100%;
+      border-radius: 22px;
+      overflow: hidden;
+      background: linear-gradient(160deg, #e8f4fc 0%, #cce5f8 100%);
+      border: 1.5px solid #9bc8ec;
+      box-shadow: 0 16px 40px rgba(15, 42, 74, 0.16);
+      opacity: 0;
+      transform: translateY(12px) scale(0.985);
+      will-change: transform, opacity;
+      animation: posterEnter 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards, posterGlow 4.2s ease-in-out 0.6s infinite;
+    }
+
+    .poster-frame::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+      transform: translateZ(0);
+      animation: posterShimmer 4.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes posterEnter {
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes posterGlow {
+      0%, 100% { box-shadow: 0 16px 40px rgba(15, 42, 74, 0.16), 0 0 0 0 rgba(13, 148, 136, 0.18); }
+      50% { box-shadow: 0 20px 46px rgba(15, 42, 74, 0.22), 0 0 24px 2px rgba(45, 212, 191, 0.28); }
+    }
+    @keyframes posterShimmer {
+      0%, 68% { left: -120%; }
+      100% { left: 160%; }
+    }
+
+    .poster-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+      object-fit: contain;
+    }
+
+    .poster-frame::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 55%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      animation: posterShimmer 4.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes posterEnter {
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes posterShimmer {
+      0%, 68% { left: -120%; }
+      100% { left: 160%; }
+    }
+
+    .poster-img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-width: 100%;
+    }
+
+    .poster-svg-fallback {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .lang-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .lang-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (max-width: 460px) {
+      .lang-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .lang-card-btn {
+      min-height: 48px;
+      border: 1.5px solid var(--border);
+      background: #f8fbfe;
+      color: var(--navy);
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      transition: transform 0.14s ease, background 0.16s ease, border-color 0.16s ease;
+    }
+    .lang-card-btn span.sub-lang {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .lang-card-btn:active { transform: scale(0.96); }
+    .lang-card-btn.active {
+      background: var(--teal-soft);
+      border-color: var(--teal);
+      color: var(--teal-dark);
+      box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.16);
+    }
+
+    .poster-cta-wrap {
+      position: relative;
+      z-index: 10;
+      pointer-events: auto;
+    }
+
+    .poster-start-btn {
+      position: relative;
+      z-index: 10;
+      pointer-events: auto;
+      overflow: hidden;
+      width: 100%;
+      min-height: 58px;
+      border: 2px solid #67e8f9;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0b3c6d 0%, #0284c7 50%, #0d9488 100%);
+      color: #ffffff;
+      font-size: 1.08rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(2, 132, 199, 0.35);
+      transition: transform 0.14s ease;
+    }
+    .poster-start-btn:active { transform: scale(0.97); }
+
+    /* Cards & Transitions */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .welcome-anim {
+      opacity: 0;
+      transform: translateY(12px);
+      animation: cardIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes cardIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .step-enter-right { animation: slideRight 0.28s ease-out; }
+    .step-enter-left { animation: slideLeft 0.28s ease-out; }
+    @keyframes slideRight {
+      from { opacity: 0; transform: translateX(20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes slideLeft {
+      from { opacity: 0; transform: translateX(-20px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .org-card {
+      background: linear-gradient(90deg, #0a2d52 0%, #0f3f6e 55%, #0b5c6e 100%);
+      color: #ffffff;
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .org-card p { margin: 3px 0; }
+    .org-gold { color: #fde047; font-weight: 800; }
+
+    /* Questions & Inputs */
+    .section-banner {
+      background: linear-gradient(90deg, var(--navy) 0%, var(--navy-2) 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+    .section-banner h2 { margin: 0 0 4px; font-size: 1.15rem; }
+    .section-banner p { margin: 0; font-size: 0.88rem; color: #cbd5e1; }
+
+    .q-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .q-card.invalid {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+      animation: shake 0.36s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    .q-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--navy);
+      margin: 0 0 10px;
+    }
+    .req-star { color: var(--danger); margin-left: 3px; }
+    .opt-tag {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 600;
+      margin-left: 6px;
+    }
+
+    .text-input {
+      width: 100%;
+      min-height: var(--tap);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.96rem;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+    }
+    .text-input:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14);
+    }
+
+    .options-grid { display: grid; gap: 8px; }
+
+    .opt-btn {
+      width: 100%;
+      min-height: var(--tap);
+      border: 1.5px solid var(--border);
+      background: #fff;
+      border-radius: 12px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: left;
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: var(--text);
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.16s ease, background 0.16s ease;
+    }
+    .opt-btn:active { transform: scale(0.98); }
+    .opt-btn.selected {
+      background: var(--teal-soft);
+      border-color: var(--teal);
+      color: var(--teal-dark);
+      transform: scale(1.01);
+    }
+    .opt-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      border: 2px solid #94a3b8;
+      display: grid;
+      place-items: center;
+      font-size: 0.78rem;
+      flex-shrink: 0;
+    }
+    .opt-btn.selected .opt-check {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: #fff;
+    }
+
+    .err-msg {
+      color: var(--danger);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-top: 6px;
+      display: none;
+    }
+    .q-card.invalid .err-msg { display: block; }
+
+    /* Buttons */
+    .btn-primary {
+      width: 100%;
+      min-height: 54px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(13, 148, 136, 0.26);
+      transition: transform 0.14s ease;
+    }
+    .btn-primary:active { transform: scale(0.97); }
+
+    .btn-secondary {
+      min-height: 52px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: #fff;
+      color: var(--navy);
+      font-size: 0.94rem;
+      font-weight: 700;
+      padding: 0 16px;
+      cursor: pointer;
+    }
+
+    /* Sticky Bottom Nav on Mobile */
+    .sticky-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 35;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      display: none;
+    }
+    .sticky-nav.visible { display: block; }
+    .sticky-nav-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+    }
+    .sticky-nav-inner .btn-primary { flex: 1; }
+
+    /* Thank You Page */
+    .tick-hero {
+      width: 68px;
+      height: 68px;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      border: 3px solid var(--teal);
+      display: grid;
+      place-items: center;
+      font-size: 2rem;
+      font-weight: 900;
+      margin: 0 auto 12px;
+      animation: popTick 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes popTick {
+      0% { transform: scale(0.4); opacity: 0; }
+      75% { transform: scale(1.12); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .tick-list {
+      list-style: none;
+      padding: 0;
+      margin: 8px 0 0;
+      display: grid;
+      gap: 8px;
+    }
+    .tick-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.94rem;
+    }
+    .tick-badge {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      color: var(--teal-dark);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .pledge-box {
+      background: linear-gradient(135deg, #f0fdfa 0%, #e0f2fe 100%);
+      border: 1.5px solid var(--teal);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin: 14px 0;
+    }
+
+    .whatsapp-btn {
+      width: 100%;
+      min-height: 52px;
+      border: none;
+      border-radius: 12px;
+      background: #16a34a;
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.96rem;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+
+    /* Confetti */
+    .confetti-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      overflow: hidden;
+    }
+    .confetti-piece {
+      position: absolute;
+      top: -12px;
+      width: 9px;
+      height: 14px;
+      border-radius: 2px;
+      animation: fallConfetti 1.8s linear forwards;
+    }
+    @keyframes fallConfetti {
+      to { transform: translateY(105vh) rotate(540deg); opacity: 0; }
+    }
+
+    /* Low-profile Footer & Admin */
+    .app-footer {
+      max-width: 860px;
+      margin: 10px auto 24px;
+      padding: 0 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+    .admin-link {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 0.74rem;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+
+    /* Admin Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(15, 42, 74, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-panel {
+      background: #fff;
+      border-radius: 18px;
+      width: 100%;
+      max-width: 820px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .kpi-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .kpi-val { font-size: 1.4rem; font-weight: 900; color: var(--navy); }
+    .kpi-lbl { font-size: 0.76rem; color: var(--muted); }
+    .admin-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+    .admin-actions button {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--navy);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .bar-row { margin-bottom: 8px; }
+    .bar-meta { display: flex; justify-content: space-between; font-size: 0.8rem; }
+    .bar-bg { height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--teal); }
+    .inline-notice {
+      font-size: 0.84rem;
+      color: var(--teal-dark);
+      font-weight: 700;
+      margin-top: 6px;
+      min-height: 20px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+
+  <header class="app-header" id="appHeader">
+    <div class="header-top">
+      <div class="shield-wrap" aria-hidden="true">
+        <div class="shield-pulse"></div>
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#5eead4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+          <path d="M9 12l2 2 4-4"/>
+        </svg>
+      </div>
+      <div class="brand-text">
+        <div class="brand-title">AMR AWARENESS</div>
+        <div class="brand-sub" id="headerSubtitle">Public Awareness and Practices Regarding Antibiotic Use and Antibiotic Resistance</div>
+      </div>
+    </div>
+    <div class="header-lang-bar" id="headerLangBar" role="navigation" aria-label="Language switcher"></div>
+  </header>
+
+  <div class="progress-strip" id="progressStrip">
+    <div class="progress-meta">
+      <span id="stepCounterText">Step 1 of 4</span>
+      <span id="answeredCounterText">0 of 25 answered</span>
+      <span id="pctText">0%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </div>
+
+  <main class="container" id="mainContainer"></main>
+
+  <nav class="sticky-nav" id="stickyNav" aria-label="Survey navigation">
+    <div class="sticky-nav-inner">
+      <button type="button" class="btn-secondary" id="prevBtn">Back</button>
+      <button type="button" class="btn-primary" id="nextBtn">Continue</button>
+    </div>
+  </nav>
+
+  <footer class="app-footer">
+    <span id="footerDraftHint">Draft saved locally</span>
+    <button type="button" class="admin-link" id="openAdminBtn">Admin</button>
+  </footer>
+
+  <!-- Admin Modal -->
+  <div class="modal-backdrop" id="adminModal" role="dialog" aria-modal="true" aria-label="Admin Dashboard">
+    <div class="modal-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+        <h3 style="margin:0;color:var(--navy);">Admin Dashboard</h3>
+        <button type="button" class="btn-secondary" style="min-height:36px;padding:0 12px;" id="closeAdminBtn">Close</button>
+      </div>
+      <div id="adminAuthView" style="margin-top:14px;">
+        <p style="font-size:0.9rem;color:var(--muted);">Enter Admin PIN to access analytics, exports, and webhook settings.</p>
+        <div style="display:flex;gap:8px;max-width:320px;">
+          <input type="password" id="adminPinInput" class="text-input" placeholder="Enter PIN" style="min-height:44px;" />
+          <button type="button" class="btn-primary" style="width:auto;min-height:44px;padding:0 18px;" id="unlockAdminBtn">Unlock</button>
+        </div>
+        <div class="inline-notice" id="adminAuthMsg" style="color:var(--danger);"></div>
+      </div>
+      <div id="adminDashView" style="display:none;margin-top:14px;">
+        <div class="kpi-grid" id="adminKpis"></div>
+        <div class="admin-actions">
+          <button type="button" id="exportCsvBtn">Export CSV (Excel/BOM)</button>
+          <button type="button" id="exportJsonBtn">Export JSON</button>
+          <button type="button" id="importJsonBtn">Import / Merge JSON</button>
+          <input type="file" id="importJsonFile" accept="application/json" style="display:none;" />
+          <button type="button" id="changePinBtn">Change PIN</button>
+          <button type="button" id="clearDataBtn" style="color:var(--danger);border-color:#fecaca;">Clear Data</button>
+        </div>
+        <div id="changePinBox" style="display:none;margin:10px 0;padding:10px;background:#f8fafc;border:1px solid var(--border);border-radius:12px;">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input type="password" id="newPinInput" class="text-input" placeholder="New PIN (4+ chars)" style="min-height:40px;max-width:240px;" />
+            <button type="button" class="btn-secondary" style="min-height:40px;" id="savePinBtn">Save PIN</button>
+          </div>
+        </div>
+        <div style="margin:12px 0;">
+          <label style="font-size:0.82rem;font-weight:700;color:var(--navy);display:block;margin-bottom:4px;">Google Sheets Webhook URL</label>
+          <div style="display:flex;gap:8px;">
+            <input type="url" id="webhookUrlInput" class="text-input" placeholder="https://script.google.com/macros/s/.../exec" style="min-height:42px;" />
+            <button type="button" class="btn-secondary" style="min-height:42px;" id="saveWebhookBtn">Save</button>
+          </div>
+        </div>
+        <div class="inline-notice" id="adminNotice"></div>
+        <div id="adminBreakdowns"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_RESPONSES = "bipr_amr_responses_v1";
+      const STORAGE_DRAFT = "bipr_amr_draft_v1";
+      const STORAGE_LANG = "bipr_amr_lang_v1";
+      const STORAGE_PIN = "bipr_amr_admin_pin_v1";
+      const STORAGE_WEBHOOK = "bipr_amr_webhook_v1";
+
+      const LANGS = [
+        { code: "en", label: "English", sub: "EN" },
+        { code: "hi", label: "हिन्दी", sub: "Hindi" },
+        { code: "mr", label: "मराठी", sub: "Marathi" },
+        { code: "bn", label: "বাংলা", sub: "Bengali" },
+        { code: "gu", label: "ગુજરાતી", sub: "Gujarati" },
+        { code: "ml", label: "മലയാളം", sub: "Malayalam" },
+        { code: "ta", label: "தமிழ்", sub: "Tamil" },
+        { code: "te", label: "తెలుగు", sub: "Telugu" },
+        { code: "kn", label: "ಕನ್ನಡ", sub: "Kannada" }
+      ];
+
+      const UI = {
+        en: {
+          subtitle: "Public Awareness and Practices Regarding Antibiotic Use and Antibiotic Resistance",
+          tagline: "Your Awareness. Our Collective Responsibility.",
+          startSurvey: "START SURVEY",
+          introBanner: "We are conducting this survey to understand public awareness, knowledge and practices regarding antibiotic use and antibiotic resistance. Your participation is voluntary. The information collected will be used for academic research purposes only. Please provide honest answers. No medical knowledge is required.",
+          stepOf: (s, t) => `Step ${s} of ${t}`,
+          answeredOf: (a, t) => `${a} of ${t} answered`,
+          back: "Back",
+          continueBtn: "Continue",
+          submitBtn: "Submit Survey",
+          optional: "(Optional)",
+          requiredErr: "Please answer this required question.",
+          pinErr: "Enter a valid 6-digit Indian PIN code.",
+          draftSaved: "Draft saved locally",
+          areaPh: "Enter your area or locality (e.g., Mumbra, Kausa, Dombivli).",
+          landmarkPh: "Enter a nearby landmark.",
+          cityPh: "Enter your city or town.",
+          pinPh: "6-digit PIN code (e.g., 400612)",
+          secTitles: [
+            ["Section A – Personal and General Information", "Age, gender, occupation, and geographical location."],
+            ["Section B – Awareness and Knowledge", "Understanding antibiotics and antibiotic resistance."],
+            ["Section C – Practices and Behaviour", "Everyday habits around antibiotic use and safety."],
+            ["Section D – Attitude and Awareness", "Perceptions of resistance and the role of pharmacists."]
+          ],
+          tyTitle: "Thank You for Participating!",
+          tySub: "Your anonymous response has been recorded for academic research.",
+          learnTitle: "3 Key Learnings",
+          learnings: [
+            "Antibiotics do not work for common cold/flu",
+            "Complete full course",
+            "Never share or self-medicate"
+          ],
+          pledgeTitle: "I am an Antibiotic Guardian",
+          pledgeText: "I pledge to use antibiotics only when prescribed by a qualified professional, complete the full course, and never share leftover medicines.",
+          whatsappBtn: "Share on WhatsApp",
+          submitAnother: "Submit Another Response",
+          orgInitiated: "Concept Initiated by: Mr. Omkar M. Pendse (HOD, D.Pharmacy)",
+          orgTeam: "Research Team: Amir Hamja & Shivam Dhramveer Chhjlana (D.Pharmacy, Second Year)",
+          orgCollege: "Students of Bombay Institute of Pharmacy & Research"
+        },
+        hi: {
+          subtitle: "एंटीबायोटिक उपयोग और एंटीबायोटिक प्रतिरोध के प्रति जन जागरूकता और व्यवहार",
+          tagline: "आपकी जागरूकता, हमारी सामूहिक ज़िम्मेदारी।",
+          startSurvey: "सर्वेक्षण शुरू करें",
+          introBanner: "हम एंटीबायोटिक उपयोग और एंटीबायोटिक प्रतिरोध के प्रति जन जागरूकता, ज्ञान और व्यवहार को समझने के लिए यह सर्वेक्षण कर रहे हैं। आपकी भागीदारी स्वैच्छिक है।",
+          stepOf: (s, t) => `चरण ${s} / ${t}`,
+          answeredOf: (a, t) => `25 में से ${a} उत्तर दिए गए`,
+          back: "पीछे", continueBtn: "आगे बढ़ें", submitBtn: "सर्वेक्षण जमा करें", optional: "(वैकल्पिक)",
+          requiredErr: "कृपया इस अनिवार्य प्रश्न का उत्तर दें।", pinErr: "कृपया मान्य 6-अंकों का भारतीय पिन कोड दर्ज करें।",
+          draftSaved: "ड्राफ़्ट स्थानीय रूप से सहेजा गया",
+          areaPh: "अपना क्षेत्र या मोहल्ला लिखें।", landmarkPh: "नज़दीकी लैंडमार्क लिखें।", cityPh: "अपना शहर या कस्बा लिखें।", pinPh: "6-अंकों का पिन कोड",
+          secTitles: [
+            ["खंड A – व्यक्तिगत और सामान्य जानकारी", "आयु, लिंग, व्यवसाय और भौगोलिक स्थान।"],
+            ["खंड B – जागरूकता और ज्ञान", "एंटीबायोटिक और प्रतिरोध की समझ।"],
+            ["खंड C – व्यवहार और आदतें", "एंटीबायोटिक उपयोग और सुरक्षा से जुड़े अभ्यास।"],
+            ["खंड D – दृष्टिकोण और जागरूकता", "प्रतिरोध पर राय और फ़ार्मासिस्ट की भूमिका।"]
+          ],
+          tyTitle: "भाग लेने के लिए धन्यवाद!", tySub: "शैक्षणिक अनुसंधान के लिए आपकी गुमनाम प्रतिक्रिया दर्ज कर ली गई है।",
+          learnTitle: "3 मुख्य बातें", learnings: ["एंटीबायोटिक सामान्य सर्दी-ज़ुकाम या फ़्लू में काम नहीं करते", "पूरा कोर्स पूरा करें", "दवा साझा न करें या स्वयं से न लें"],
+          pledgeTitle: "मैं एक एंटीबायोटिक गार्जियन हूँ", pledgeText: "मैं प्रतिज्ञा करता हूँ कि योग्य विशेषज्ञ की सलाह पर ही एंटीबायोटिक लूँगा और पूरा कोर्स करूँगा।",
+          whatsappBtn: "WhatsApp पर साझा करें", submitAnother: "एक और प्रतिक्रिया दर्ज करें",
+          orgInitiated: "अवधारणा पहल: श्री ओंकार एम. पेंडसे (विभागाध्यक्ष, डी.फ़ार्मेसी)",
+          orgTeam: "अनुसंधान दल: आमिर हमजा और शिवम धर्मवीर छजलना (डी.फ़ार्मेसी, द्वितीय वर्ष)",
+          orgCollege: "बॉम्बे इंस्टिट्यूट ऑफ़ फ़ार्मेसी एंड रिसर्च के छात्र"
+        },
+        mr: {
+          subtitle: "प्रतिजैविक वापर आणि प्रतिजैविक प्रतिकार यांबाबत जनजागृती आणि सवयी",
+          tagline: "तुमची जागरूकता, आमची सामूहिक जबाबदारी.",
+          startSurvey: "सर्वेक्षण सुरू करा",
+          introBanner: "प्रतिजैविक वापर आणि प्रतिजैविक प्रतिकार यांबाबत जनजागृती समजून घेण्यासाठी आम्ही हे सर्वेक्षण करत आहोत.",
+          stepOf: (s, t) => `टप्पा ${s} / ${t}`, answeredOf: (a, t) => `25 पैकी ${a} उत्तरे दिली`,
+          back: "मागे", continueBtn: "पुढे चला", submitBtn: "सर्वेक्षण सबमिट करा", optional: "(पर्यायी)",
+          requiredErr: "कृपया या अनिवार्य प्रश्नाचे उत्तर द्या.", pinErr: "कृपया वैध 6-अंकी भारतीय पिन कोड प्रविष्ट करा.",
+          draftSaved: "मसुदा स्थानिक पातळीवर जतन केला",
+          areaPh: "तुमचा परिसर लिहा.", landmarkPh: "जवळील खूण लिहा.", cityPh: "तुमचे शहर लिहा.", pinPh: "6-अंकी पिन कोड",
+          secTitles: [
+            ["विभाग A – वैयक्तिक माहिती", "वय, लिंग, व्यवसाय आणि स्थान."],
+            ["विभाग B – जागरूकता", "ज्ञान."],
+            ["विभाग C – सवयी", "वर्तन."],
+            ["विभाग D – दृष्टिकोन", "फार्मासिस्टची भूमिका."]
+          ],
+          tyTitle: "सहभागाबद्दल धन्यवाद!", tySub: "तुमचा निनावी प्रतिसाद नोंदवला गेला आहे.",
+          learnTitle: "3 महत्त्वाचे मुद्दे", learnings: ["सामान्य सर्दी-पडसे किंवा फ्लूवर प्रतिजैविक चालत नाहीत", "पूर्ण कोर्स पूर्ण करा", "औषधे वाटू नका"],
+          pledgeTitle: "मी अँटिबायोटिक गार्डियन आहे", pledgeText: "मी केवळ पात्र तज्ञांच्या सल्ल्याने प्रतिजैविक घेईन.",
+          whatsappBtn: "WhatsApp वर शेअर करा", submitAnother: "आणखी एक प्रतिसाद द्या",
+          orgInitiated: "संकल्पना पुढाकार: श्री. ओंकार एम. पेंडसे (विभागप्रमुख, डी.फार्मसी)",
+          orgTeam: "संशोधन पथक: आमिर हमजा आणि शिवम धर्मवीर छजलना (डी.फार्मसी, द्वितीय वर्ष)",
+          orgCollege: "बॉम्बे इन्स्टिट्यूट ऑफ फार्मसी अँड रिसर्चचे विद्यार्थी"
+        },
+        bn: {
+          subtitle: "অ্যান্টিবায়োটিক ব্যবহার ও রেজিস্ট্যান্স সম্পর্কে জনসচেতনতা",
+          tagline: "আপনার সচেতনতা, আমাদের সম্মিলিত দায়িত্ব।",
+          startSurvey: "জরিপ শুরু করুন",
+          introBanner: "অ্যান্টিবায়োটিক ব্যবহার ও রেজিস্ট্যান্স সম্পর্কে জনসচেতনতা বুঝতে আমরা এই জরিপ করছি।",
+          stepOf: (s, t) => `ধাপ ${s} / ${t}`, answeredOf: (a, t) => `২৫টির মধ্যে ${a}টি উত্তর`,
+          back: "পেছনে", continueBtn: "এগিয়ে যান", submitBtn: "জরিপ জমা দিন", optional: "(ঐচ্ছিক)",
+          requiredErr: "অনুগ্রহ করে এই প্রশ্নের উত্তর দিন।", pinErr: "সঠিক ৬ সংখ্যার পিন কোড লিখুন।",
+          draftSaved: "খসড়া সংরক্ষিত",
+          areaPh: "এলাকা লিখুন।", landmarkPh: "কাছের ল্যান্ডমার্ক।", cityPh: "শহর লিখুন।", pinPh: "৬ সংখ্যার পিন কোড",
+          secTitles: [
+            ["বিভাগ A – সাধারণ তথ্য", "বয়স, লিঙ্গ, পেশা ও অবস্থান।"],
+            ["বিভাগ B – সচেতনতা ও জ্ঞান", "ধারণা।"],
+            ["বিভাগ C – অভ্যাস ও আচরণ", "চর্চা।"],
+            ["বিভাগ D – মনোভাব", "ফার্মাসিস্টের ভূমিকা।"]
+          ],
+          tyTitle: "অংশগ্রহণের জন্য ধন্যবাদ!", tySub: "আপনার উত্তর সংরক্ষিত হয়েছে।",
+          learnTitle: "৩টি মূল শিক্ষা", learnings: ["সর্দি-ফ্লুতে অ্যান্টিবায়োটিক কাজ করে না", "পুরো কোর্স শেষ করুন", "ওষুধ শেয়ার করবেন না"],
+          pledgeTitle: "আমি একজন অ্যান্টিবায়োটিক গার্ডিয়ান", pledgeText: "আমি চিকিৎসকের পরামর্শ ছাড়া অ্যান্টিবায়োটিক নেব না।",
+          whatsappBtn: "WhatsApp-এ শেয়ার করুন", submitAnother: "আরেকটি উত্তর দিন",
+          orgInitiated: "উদ্যোক্তা: জনাব ওমকার এম. পেন্ডসে (HOD, D.Pharmacy)",
+          orgTeam: "গবেষণা দল: আমির হামজা ও শিবম ধরমবীর ছজলানা (D.Pharmacy, দ্বিতীয় বর্ষ)",
+          orgCollege: "বোম্বে ইনস্টিটিউট অফ ফার্মেসি অ্যান্ড রিসার্চের শিক্ষার্থী"
+        },
+        gu: {
+          subtitle: "એન્ટિબાયોટિક ઉપયોગ અને પ્રતિકાર અંગે જાહેર જાગૃતિ",
+          tagline: "તમારી જાગૃતિ, અમારી સામૂહિક જવાબદારી.",
+          startSurvey: "સર્વે શરૂ કરો",
+          introBanner: "એન્ટિબાયોટિક ઉપયોગ અને પ્રતિકાર અંગે જાગૃતિ સમજવા માટે આ સર્વે છે.",
+          stepOf: (s, t) => `પગલું ${s} / ${t}`, answeredOf: (a, t) => `25 માંથી ${a} જવાબો`,
+          back: "પાછળ", continueBtn: "આગળ વધો", submitBtn: "સર્વે સબમિટ કરો", optional: "(વૈકલ્પિક)",
+          requiredErr: "કૃપા કરીને આ પ્રશ્નનો જવાબ આપો.", pinErr: "માન્ય 6-અંકનો પિન કોડ દાખલ કરો.",
+          draftSaved: "ડ્રાફ્ટ સાચવેલ છે",
+          areaPh: "વિસ્તાર લખો.", landmarkPh: "નજીકની નિશાની.", cityPh: "શહેર લખો.", pinPh: "6-અંકનો પિન કોડ",
+          secTitles: [
+            ["વિભાગ A – સામાન્ય માહિતી", "ઉંમર, લિંગ, વ્યવસાય અને સ્થાન."],
+            ["વિભાગ B – જાગૃતિ", "જ્ઞાન."],
+            ["વિભાગ C – વ્યવહાર", "આદતો."],
+            ["વિભાગ D – અભિગમ", "ફાર્માસિસ્ટની ભૂમિકા."]
+          ],
+          tyTitle: "ભાગ લેવા બદલ આભાર!", tySub: "તમારો પ્રતિસાદ નોંધાયો છે.",
+          learnTitle: "3 મુખ્ય શીખ", learnings: ["શરદી-ફ્લુમાં એન્ટિબાયોટિક કામ કરતું નથી", "પૂરો કોર્સ પૂરો કરો", "દવા વહેંચશો નહીં"],
+          pledgeTitle: "હું એન્ટિબાયોટિક ગાર્ડિયન છું", pledgeText: "હું ડોક્ટરની સલાહ વિના એન્ટિબાયોટિક નહીં લઉં.",
+          whatsappBtn: "WhatsApp પર શેર કરો", submitAnother: "બીજો પ્રતિસાદ સબમિટ કરો",
+          orgInitiated: "સંકલ્પના: શ્રી ઓમકાર એમ. પેન્ડસે (HOD, D.Pharmacy)",
+          orgTeam: "સંશોધન ટીમ: આમિર હમજા અને શિવમ ધર્મવીર છજલાના (D.Pharmacy, દ્વિતીય વર્ષ)",
+          orgCollege: "બોમ્બે ઇન્સ્ટિટ્યૂટ ઑફ ફાર્મસી એન્ડ રિસર્ચના વિદ્યાર્થીઓ"
+        },
+        ml: {
+          subtitle: "ആൻറിബയോട്ടിക് ഉപയോഗത്തെയും പ്രതിരോധത്തെയും കുറിച്ചുള്ള അവബോധം",
+          tagline: "നിങ്ങളുടെ അവബോധം, നമ്മുടെ കൂട്ടായ ഉത്തരവാദിത്തം.",
+          startSurvey: "സർവേ ആരംഭിക്കുക",
+          introBanner: "ആൻറിബയോട്ടിക് ഉപയോഗത്തെയും പ്രതിരോധത്തെയും കുറിച്ചുള്ള അവബോധം മനസ്സിലാക്കാനാണ് ഈ സർവേ.",
+          stepOf: (s, t) => `ഘട്ടം ${s} / ${t}`, answeredOf: (a, t) => `25-ൽ ${a} ഉത്തരങ്ങൾ`,
+          back: "പിന്നിലേക്ക്", continueBtn: "തുടരുക", submitBtn: "സർവേ സമർപ്പിക്കുക", optional: "(ഓപ്ഷണൽ)",
+          requiredErr: "ദയവായി ഈ ചോദ്യത്തിന് ഉത്തരം നൽകുക.", pinErr: "സാധുവായ 6 അക്ക പിൻ കോഡ് നൽകുക.",
+          draftSaved: "ഡ്രാഫ്റ്റ് സേവ് ചെയ്തു",
+          areaPh: "പ്രദേശം നൽകുക.", landmarkPh: "ലാൻഡ്മാർക്ക്.", cityPh: "നഗരം നൽകുക.", pinPh: "6 അക്ക പിൻ കോഡ്",
+          secTitles: [
+            ["വിഭാഗം A – വ്യക്തിഗത വിവരങ്ങൾ", "പ്രായം, ലിംഗഭേദം, തൊഴിൽ, സ്ഥലം."],
+            ["വിഭാഗം B – അവബോധം", "അറിവ്."],
+            ["വിഭാഗം C – രീതികൾ", "ശീലങ്ങൾ."],
+            ["വിഭാഗം D – മനോഭാവം", "ഫാർമസിസ്റ്റിന്റെ പങ്ക്."]
+          ],
+          tyTitle: "പങ്കെടുത്തതിന് നന്ദി!", tySub: "നിങ്ങളുടെ മറുപടി രേഖപ്പെടുത്തിയിട്ടുണ്ട്.",
+          learnTitle: "3 പ്രധാന കാര്യങ്ങൾ", learnings: ["ജലദോഷത്തിന് ആൻറിബയോട്ടിക് ഫലിക്കില്ല", "കോഴ്സ് പൂർത്തിയാക്കുക", "മരുന്നുകൾ പങ്കിടരുത്"],
+          pledgeTitle: "ഞാൻ ഒരു ആൻറിബയോട്ടിക് ഗാർഡിയൻ ആണ്", pledgeText: "ഡോക്ടറുടെ നിർദ്ദേശപ്രകാരം മാത്രമേ ആൻറിബയോട്ടിക് കഴിക്കൂ.",
+          whatsappBtn: "WhatsApp-ൽ പങ്കിടുക", submitAnother: "മറ്റൊരു മറുപടി നൽകുക",
+          orgInitiated: "ആശയം: ശ്രീ. ഓംകാർ എം. പെൻഡ്സെ (HOD, D.Pharmacy)",
+          orgTeam: "ഗവേഷണ സംഘം: ആമിർ ഹംജ & ശിവം ധരംവീർ ചജ്ലാന (D.Pharmacy, രണ്ടാം വർഷം)",
+          orgCollege: "ബോംബെ ഇൻസ്റ്റിറ്റ്യൂട്ട് ഓഫ് ഫാർമസി ആൻഡ് റിസർച്ചിലെ വിദ്യാർത്ഥികൾ"
+        },
+        ta: {
+          subtitle: "நுண்ணுயிர் எதிர்ப்பு மருந்துகள் பயன்பாடு குறித்த விழிப்புணர்வு",
+          tagline: "உங்கள் விழிப்புணர்வு, நமது கூட்டுப் பொறுப்பு.",
+          startSurvey: "கணக்கெடுப்பைத் தொடங்கு",
+          introBanner: "நுண்ணுயிர் எதிர்ப்பு மருந்துகள் குறித்த விழிப்புணர்வை அறிய இந்த கணக்கெடுப்பு.",
+          stepOf: (s, t) => `படி ${s} / ${t}`, answeredOf: (a, t) => `25-ல் ${a} பதில்கள்`,
+          back: "பின்னால்", continueBtn: "தொடரவும்", submitBtn: "சமர்ப்பிக்கவும்", optional: "(விருப்பமானது)",
+          requiredErr: "இந்த கேள்விக்கு பதிலளிக்கவும்.", pinErr: "சரியான 6 இலக்க PIN குறியீட்டை உள்ளிடவும்.",
+          draftSaved: "வரைவு சேமிக்கப்பட்டது",
+          areaPh: "பகுதியை உள்ளிடவும்.", landmarkPh: "அடையாளம்.", cityPh: "நகரம் உள்ளிடவும்.", pinPh: "6 இலக்க PIN குறியீடு",
+          secTitles: [
+            ["பிரிவு A – பொதுத் தகவல்", "வயது, பாலினம், தொழில், இடம்."],
+            ["பிரிவு B – விழிப்புணர்வு", "அறிவு."],
+            ["பிரிவு C – நடைமுறைகள்", "பழக்கங்கள்."],
+            ["பிரிவு D – மனப்பான்மை", "மருந்தாளுநரின் பங்கு."]
+          ],
+          tyTitle: "பங்கேற்றமைக்கு நன்றி!", tySub: "உங்கள் பதில் பதிவு செய்யப்பட்டது.",
+          learnTitle: "3 முக்கிய கற்றல்கள்", learnings: ["சளி/காய்ச்சலுக்கு ஆன்டிபயாடிக் வேண்டாம்", "முழு கோர்ஸையும் முடிக்கவும்", "மருந்துகளை பகிர வேண்டாம்"],
+          pledgeTitle: "நான் ஒரு ஆன்டிபயாடிக் கார்டியன்", pledgeText: "மருத்துவர் ஆலோசனை இன்றி மருந்து எடுக்க மாட்டேன்.",
+          whatsappBtn: "WhatsApp-ல் பகிரவும்", submitAnother: "மற்றொரு பதிலைச் சமர்ப்பிக்கவும்",
+          orgInitiated: "முன்முயற்சி: திரு. ஓம்கார் எம். பெண்ட்ஸே (HOD, D.Pharmacy)",
+          orgTeam: "ஆராய்ச்சி குழு: ஆமிர் ஹம்ஜா & சிவம் தர்மவீர் சஜ்லானா (D.Pharmacy, இரண்டாம் ஆண்டு)",
+          orgCollege: "பாம்பே இன்ஸ்டிடியூட் ஆஃப் பார்மசி & ரிசர்ச் மாணவர்கள்"
+        },
+        te: {
+          subtitle: "యాంటీబయాటిక్ వినియోగం మరియు నిరోధకతపై అవగాహన",
+          tagline: "మీ అవగాహన, మన ఉమ్మడి బాధ్యత.",
+          startSurvey: "సర్వే ప్రారంభించండి",
+          introBanner: "యాంటీబయాటిక్ వినియోగం మరియు నిరోధకతపై అవగాహన కోసం ఈ సర్వే.",
+          stepOf: (s, t) => `దశ ${s} / ${t}`, answeredOf: (a, t) => `25లో ${a} సమాధానాలు`,
+          back: "వెనుకకు", continueBtn: "కొనసాగించండి", submitBtn: "సమర్పించండి", optional: "(ఐచ్ఛికం)",
+          requiredErr: "దయచేసి ఈ ప్రశ్నకు సమాధానం ఇవ్వండి.", pinErr: "సరైన 6 అంకెల PIN కోడ్ నమోదు చేయండి.",
+          draftSaved: "డ్రాఫ్ట్ సేవ్ చేయబడింది",
+          areaPh: "ప్రాంతాన్ని నమోదు చేయండి.", landmarkPh: "ల్యాండ్‌మార్క్.", cityPh: "నగరం నమోదు చేయండి.", pinPh: "6 అంకెల PIN కోడ్",
+          secTitles: [
+            ["విభాగం A – వ్యక్తిగత సమాచారం", "వయస్సు, లింగం, వృత్తి, ప్రాంతం."],
+            ["విభాగం B – అవగాహన", "జ్ఞానం."],
+            ["విభాగం C – ఆచరణలు", "అలవాట్లు."],
+            ["విభాగం D – వైఖరి", "ఫార్మసిస్ట్ పాత్ర."]
+          ],
+          tyTitle: "పాల్గొన్నందుకు ధన్యవాదాలు!", tySub: "మీ సమాధానం నమోదు చేయబడింది.",
+          learnTitle: "3 ముఖ్య విషయాలు", learnings: ["జలుబు/ఫ్లూకు యాంటీబయాటిక్ పనిచేయదు", "పూర్తి కోర్సు పూర్తి చేయండి", "మందులు పంచుకోవద్దు"],
+          pledgeTitle: "నేను యాంటీబయాటిక్ గార్డియన్", pledgeText: "వైద్య సలహా లేకుండా యాంటీబయాటిక్ తీసుకోను.",
+          whatsappBtn: "WhatsAppలో షేర్ చేయండి", submitAnother: "మరొక సమాధానం ఇవ్వండి",
+          orgInitiated: "ఆరంభకులు: శ్రీ ఓంకార్ ఎం. పెండ్సే (HOD, D.Pharmacy)",
+          orgTeam: "పరిశోధన బృందం: ఆమిర్ హంజా & శివం ధర్మవీర్ చజ్లానా (D.Pharmacy, ద్వితీయ సంవత్సరం)",
+          orgCollege: "బాంబే ఇన్స్టిట్యూట్ ఆఫ్ ఫార్మసీ & రీసెర్చ్ విద్యార్థులు"
+        },
+        kn: {
+          subtitle: "ಆ್ಯಂಟಿಬಯೋಟಿಕ್ ಬಳಕೆ ಮತ್ತು ಪ್ರತಿರೋಧದ ಕುರಿತು ಜಾಗೃತಿ",
+          tagline: "ನಿಮ್ಮ ಜಾಗೃತಿ, ನಮ್ಮ ಸಾಮೂಹಿಕ ಜವಾಬ್ದಾರಿ.",
+          startSurvey: "ಸಮೀಕ್ಷೆ ಪ್ರಾರಂಭಿಸಿ",
+          introBanner: "ಆ್ಯಂಟಿಬಯೋಟಿಕ್ ಬಳಕೆ ಮತ್ತು ಪ್ರತಿರೋಧದ ಕುರಿತು ಜಾಗೃತಿಗಾಗಿ ಈ ಸಮೀಕ್ಷೆ.",
+          stepOf: (s, t) => `ಹಂತ ${s} / ${t}`, answeredOf: (a, t) => `25 ರಲ್ಲಿ ${a} ಉತ್ತರಗಳು`,
+          back: "ಹಿಂದೆ", continueBtn: "ಮುಂದುವರಿಸಿ", submitBtn: "ಸಲ್ಲಿಸಿ", optional: "(ಐಚ್ಛಿಕ)",
+          requiredErr: "ದಯವಿಟ್ಟು ಈ ಪ್ರಶ್ನೆಗೆ ಉತ್ತರಿಸಿ.", pinErr: "ಮಾನ್ಯ 6-ಅಂಕಿಯ PIN ಕೋಡ್ ನಮೂದಿಸಿ.",
+          draftSaved: "ಡ್ರಾಫ್ಟ್ ಉಳಿಸಲಾಗಿದೆ",
+          areaPh: "ಪ್ರದೇಶವನ್ನು ನಮೂದಿಸಿ.", landmarkPh: "ಹೆಗ್ಗುರುತು.", cityPh: "ನಗರ ನಮೂದಿಸಿ.", pinPh: "6-ಅಂಕಿಯ PIN ಕೋಡ್",
+          secTitles: [
+            ["ವಿಭಾಗ A – ವೈಯಕ್ತಿಕ ಮಾಹಿತಿ", "ವಯಸ್ಸು, ಲಿಂಗ, ವೃತ್ತಿ, ಸ್ಥಳ."],
+            ["ವಿಭಾಗ B – ಜಾಗೃತಿ", "ಜ್ಞಾನ."],
+            ["ವಿಭಾಗ C – ಅಭ್ಯಾಸಗಳು", "ರೂಢಿಗಳು."],
+            ["ವಿಭಾಗ D – ಮನೋಭಾವ", "ಫಾರ್ಮಸಿಸ್ಟ್ ಪಾತ್ರ."]
+          ],
+          tyTitle: "ಭಾಗವಹಿಸಿದ್ದಕ್ಕೆ ಧನ್ಯವಾದಗಳು!", tySub: "ನಿಮ್ಮ ಉತ್ತರ ದಾಖಲಾಗಿದೆ.",
+          learnTitle: "3 ಮುಖ್ಯ ಅಂಶಗಳು", learnings: ["ಶೀತ/ಫ್ಲೂಗೆ ಆ್ಯಂಟಿಬಯೋಟಿಕ್ ಬೇಡ", "ಪೂರ್ಣ ಕೋರ್ಸ್ ಮುಗಿಸಿ", "ಔಷಧ ಹಂಚಿಕೊಳ್ಳಬೇಡಿ"],
+          pledgeTitle: "ನಾನು ಆ್ಯಂಟಿಬಯೋಟಿಕ್ ಗಾರ್ಡಿಯನ್", pledgeText: "ವೈದ್ಯರ ಸಲಹೆಯಿಲ್ಲದೆ ಆ್ಯಂಟಿಬಯೋಟಿಕ್ ತೆಗೆದುಕೊಳ್ಳುವುದಿಲ್ಲ.",
+          whatsappBtn: "WhatsApp ನಲ್ಲಿ ಹಂಚಿಕೊಳ್ಳಿ", submitAnother: "ಮತ್ತೊಂದು ಉತ್ತರ ಸಲ್ಲಿಸಿ",
+          orgInitiated: "ಪ್ರಾರಂಭಿಸಿದವರು: ಶ್ರೀ ಓಂಕಾರ್ ಎಂ. ಪೆಂಡ್ಸೆ (HOD, D.Pharmacy)",
+          orgTeam: "ಸಂಶೋಧನಾ ತಂಡ: ಆಮಿರ್ ಹಮ್ಜಾ & ಶಿವಂ ಧರ್ಮವೀರ್ ಚಜ್ಲಾನ (D.Pharmacy, ದ್ವಿತೀಯ ವರ್ಷ)",
+          orgCollege: "ಬಾಂಬೆ ಇನ್ಸ್ಟಿಟ್ಯೂಟ್ ಆಫ್ ಫಾರ್ಮಸಿ & ರಿಸರ್ಚ್ ವಿದ್ಯಾರ್ಥಿಗಳು"
+        }
+      };
+
+      const Q_TRANSLATIONS = {
+        hi: {
+          q1: "1. आयु वर्ग", q2: "2. लिंग", q3: "3. व्यवसाय", q4: "4. क्षेत्र / मोहल्ला", q5: "5. नज़दीकी लैंडमार्क", q6: "6. शहर / कस्बा", q7: "7. पिन कोड",
+          q8: "8. क्या आपने एंटीबायोटिक के बारे में सुना है?", q9: "9. क्या आप जानते हैं कि एंटीबायोटिक का उपयोग किस लिए किया जाता है?",
+          q10: "10. क्या आपने कभी एंटीबायोटिक ली है?", q11: "11. क्या आपको लगता है कि एंटीबायोटिक सामान्य सर्दी-ज़ुकाम और फ़्लू का इलाज कर सकते हैं?",
+          q12: "12. क्या एंटीबायोटिक केवल योग्य स्वास्थ्य पेशेवर की सलाह पर ही लेनी चाहिए?", q13: "13. क्या अनावश्यक रूप से एंटीबायोटिक लेने से नुकसान हो सकता है?",
+          q14: "14. क्या आपने कभी एंटीबायोटिक प्रतिरोध के बारे में सुना है?", q15: "15. क्या एंटीबायोटिक प्रतिरोध से संक्रमण का इलाज अधिक कठिन हो सकता है?",
+          q16: "16. क्या आपने कभी योग्य स्वास्थ्य पेशेवर से परामर्श किए बिना एंटीबायोटिक ली है?", q17: "17. क्या आपने पिछली बीमारी की बची हुई एंटीबायोटिक का उपयोग किया है?",
+          q18: "18. क्या आपने अपनी एंटीबायोटिक परिवार के सदस्य या मित्र के साथ साझा की है?", q19: "19. एंटीबायोटिक लेने के बाद यदि आप बेहतर महसूस करें, तो आमतौर पर आप क्या करते हैं?",
+          q20: "20. एंटीबायोटिक लेते समय क्या आप निर्धारित खुराक और समय का पालन करते हैं?", q21: "21. एंटीबायोटिक लेने से पहले क्या आप समाप्ति तिथि (Expiry Date) जांचते हैं?",
+          q22: "22. क्या आपको लगता है कि एंटीबायोटिक प्रतिरोध एक गंभीर स्वास्थ्य समस्या है?", q23: "23. क्या एंटीबायोटिक का अनुचित उपयोग प्रतिरोध में योगदान दे सकता है?",
+          q24: "24. क्या फ़ार्मासिस्ट एंटीबायोटिक के दुरुपयोग को रोकने में मदद कर सकते हैं?", q25: "25. ज़रूरत पड़ने पर आप आमतौर पर एंटीबायोटिक कहाँ से प्राप्त करते हैं?"
+        },
+        mr: {
+          q1: "1. वयोगट", q2: "2. लिंग", q3: "3. व्यवसाय", q4: "4. परिसर / विभाग", q5: "5. जवळील खूण", q6: "6. शहर / गाव", q7: "7. पिन कोड",
+          q8: "8. तुम्ही प्रतिजैविकांबद्दल ऐकले आहे का?", q9: "9. प्रतिजैविक कशासाठी वापरतात हे तुम्हाला माहित आहे का?",
+          q10: "10. तुम्ही कधी प्रतिजैविक घेतले आहे का?", q11: "11. सामान्य सर्दी-पडसे आणि फ्लूवर प्रतिजैविक उपचार करू शकतात असे तुम्हाला वाटते का?",
+          q12: "12. केवळ पात्र आरोग्य तज्ञाच्या सल्ल्यानेच प्रतिजैविक घ्यावीत असे वाटते का?", q13: "13. विनाकारण प्रतिजैविक घेतल्यास नुकसान होऊ शकते का?",
+          q14: "14. तुम्ही कधी प्रतिजैविक प्रतिकाराबद्दल ऐकले आहे का?", q15: "15. प्रतिजैविक प्रतिकारामुळे संसर्ग बरा करणे अधिक कठीण होऊ शकते का?",
+          q16: "16. पात्र आरोग्य तज्ञाचा सल्ला न घेता तुम्ही कधी प्रतिजैविक घेतले आहे का?", q17: "17. मागील आजारातील उरलेली प्रतिजैविक तुम्ही वापरली आहेत का?",
+          q18: "18. तुम्ही तुमची प्रतिजैविक कुटुंबातील व्यक्ती किंवा मित्रासोबत वाटली आहेत का?", q19: "19. प्रतिजैविक घेतल्यानंतर बरे वाटल्यास तुम्ही सहसा काय करता?",
+          q20: "20. प्रतिजैविक घेताना तुम्ही सांगितलेला डोस आणि वेळ पाळता का?", q21: "21. प्रतिजैविक घेण्यापूर्वी तुम्ही अंतिम मुदत (Expiry Date) तपासता का?",
+          q22: "22. प्रतिजैविक प्रतिकार ही गंभीर आरोग्य समस्या आहे असे तुम्हाला वाटते का?", q23: "23. प्रतिजैविकांमुळे चुकीचा वापर प्रतिकारास कारणीभूत ठरू शकतो का?",
+          q24: "24. प्रतिजैविक गैरवापर रोखण्यास फार्मासिस्ट मदत करू शकतात का?", q25: "25. गरज पडल्यास तुम्ही सहसा प्रतिजैविक कोठून मिळवता?"
+        }
+      };
+
+      const OPT_TRANSLATIONS = {
+        hi: {
+          "Below 18 years": "18 वर्ष से कम", "18–25 years": "18–25 वर्ष", "26–35 years": "26–35 वर्ष",
+          "36–45 years": "36–45 वर्ष", "46–60 years": "46–60 वर्ष", "Above 60 years": "60 वर्ष से अधिक",
+          "Male": "पुरुष", "Female": "महिला", "Other": "अन्य", "Prefer not to say": "नहीं बताना चाहते",
+          "Student": "विद्यार्थी", "Employed": "नौकरीपेशा", "Self-employed": "स्वरोज़गार", "Homemaker": "गृहिणी", "Unemployed": "बेरोज़गार",
+          "Yes": "हाँ", "No": "नहीं", "Not sure": "निश्चित नहीं",
+          "To treat bacterial infections": "जीवाणु संक्रमण के उपचार के लिए", "To treat all types of infections": "सभी प्रकार के संक्रमण के उपचार के लिए",
+          "To relieve pain": "दर्द से राहत के लिए", "I don't know": "मुझे नहीं पता",
+          "Never had leftover antibiotics": "कभी बची हुई एंटीबायोटिक नहीं रही",
+          "Follow the prescribed instructions": "निर्धारित निर्देशों का पालन करते हैं", "Stop taking them immediately": "तुरंत लेना बंद कर देते हैं",
+          "Reduce the dose on my own": "खुद से खुराक कम कर देते हैं",
+          "Always": "हमेशा", "Sometimes": "कभी-कभी", "Rarely": "शायद ही कभी", "Never": "कभी नहीं",
+          "I have never taken antibiotics": "मैंने कभी एंटीबायोटिक नहीं ली",
+          "Retail medical store / Pharmacy": "रिटेल मेडिकल स्टोर / फ़ार्मेसी", "Hospital pharmacy": "अस्पताल फ़ार्मेसी",
+          "Government healthcare centre": "सरकारी स्वास्थ्य केंद्र", "Online pharmacy": "ऑनलाइन फ़ार्मेसी",
+          "Other sources": "अन्य स्रोत", "I have never obtained antibiotics": "मैंने कभी एंटीबायोटिक नहीं ली"
+        },
+        mr: {
+          "Below 18 years": "18 वर्षांखालील", "18–25 years": "18–25 वर्षे", "26–35 years": "26–35 वर्षे",
+          "36–45 years": "36–45 वर्षे", "46–60 years": "46–60 वर्षे", "Above 60 years": "60 वर्षांवरील",
+          "Male": "पुरुष", "Female": "स्त्री", "Other": "इतर", "Prefer not to say": "सांगू इच्छित नाही",
+          "Student": "विद्यार्थी", "Employed": "नोकरी करणारे", "Self-employed": "स्वयंरोजगार", "Homemaker": "गृहिणी", "Unemployed": "बेरोजगार",
+          "Yes": "होय", "No": "नाही", "Not sure": "खात्री नाही",
+          "To treat bacterial infections": "जिवाणू संसर्गाच्या उपचारासाठी", "To treat all types of infections": "सर्व प्रकारच्या संसर्गाच्या उपचारासाठी",
+          "To relieve pain": "वेदना कमी करण्यासाठी", "I don't know": "मला माहित नाही",
+          "Never had leftover antibiotics": "कधीही उरलेली प्रतिजैविक नव्हती",
+          "Follow the prescribed instructions": "दिलेल्या सूचनांचे पालन करतो", "Stop taking them immediately": "लगेच घेणे थांबवतो",
+          "Reduce the dose on my own": "स्वतःहून डोस कमी करतो",
+          "Always": "नेहमी", "Sometimes": "कधीकधी", "Rarely": "क्वचित", "Never": "कधीही नाही",
+          "I have never taken antibiotics": "मी कधीही प्रतिजैविक घेतले नाही",
+          "Retail medical store / Pharmacy": "मेडिकल स्टोअर / फार्मसी", "Hospital pharmacy": "रुग्णालय फार्मसी",
+          "Government healthcare centre": "सरकारी आरोग्य केंद्र", "Online pharmacy": "ऑनलाइन फार्मसी",
+          "Other sources": "इतर स्रोत", "I have never obtained antibiotics": "मी कधीही प्रतिजैविक घेतले नाही"
+        }
+      };
+
+      const SECTIONS = [
+        [
+          { id: "q1", type: "radio", label: "1. Age Group", required: true, options: ["Below 18 years", "18–25 years", "26–35 years", "36–45 years", "46–60 years", "Above 60 years"] },
+          { id: "q2", type: "radio", label: "2. Gender", required: true, options: ["Male", "Female", "Other", "Prefer not to say"] },
+          { id: "q3", type: "radio", label: "3. Occupation", required: true, options: ["Student", "Employed", "Self-employed", "Homemaker", "Unemployed", "Other"] },
+          { id: "q4", type: "text", label: "4. Area / Locality", required: true, phKey: "areaPh" },
+          { id: "q5", type: "text", label: "5. Nearby Landmark", required: false, phKey: "landmarkPh" },
+          { id: "q6", type: "text", label: "6. City / Town", required: true, phKey: "cityPh" },
+          { id: "q7", type: "pin", label: "7. PIN Code", required: false, phKey: "pinPh" }
+        ],
+        [
+          { id: "q8", type: "radio", label: "8. Have you heard about antibiotics?", required: true, options: ["Yes", "No", "Not sure"] },
+          { id: "q9", type: "radio", label: "9. Do you know what antibiotics are used for?", required: true, options: ["To treat bacterial infections", "To treat all types of infections", "To relieve pain", "I don't know"] },
+          { id: "q10", type: "radio", label: "10. Have you ever taken antibiotics?", required: true, options: ["Yes", "No"] },
+          { id: "q11", type: "radio", label: "11. Do you think antibiotics can treat common cold and flu?", required: true, options: ["Yes", "No"] },
+          { id: "q12", type: "radio", label: "12. Do you think antibiotics should be taken only when advised by a qualified healthcare professional?", required: true, options: ["Yes", "No", "Not sure"] },
+          { id: "q13", type: "radio", label: "13. Do you think taking antibiotics unnecessarily can cause harm?", required: true, options: ["Yes", "No", "Not sure"] },
+          { id: "q14", type: "radio", label: "14. Have you ever heard about antibiotic resistance?", required: true, options: ["Yes", "No", "Not sure"] },
+          { id: "q15", type: "radio", label: "15. Do you think antibiotic resistance can make infections more difficult to treat?", required: true, options: ["Yes", "No", "Not sure"] }
+        ],
+        [
+          { id: "q16", type: "radio", label: "16. Have you ever taken antibiotics without consulting a qualified healthcare professional?", required: true, options: ["Yes", "No", "Not sure"] },
+          { id: "q17", type: "radio", label: "17. Have you ever used leftover antibiotics from a previous illness?", required: true, options: ["Yes", "No", "Never had leftover antibiotics"] },
+          { id: "q18", type: "radio", label: "18. Have you ever shared your antibiotics with a family member or friend?", required: true, options: ["Yes", "No"] },
+          { id: "q19", type: "radio", label: "19. If you feel better after taking antibiotics, what do you usually do?", required: true, options: ["Follow the prescribed instructions", "Stop taking them immediately", "Reduce the dose on my own", "Not sure"] },
+          { id: "q20", type: "radio", label: "20. Do you follow the prescribed dose and timing when taking antibiotics?", required: true, options: ["Always", "Sometimes", "Rarely", "Never", "I have never taken antibiotics"] },
+          { id: "q21", type: "radio", label: "21. Before taking antibiotics, do you check the expiry date?", required: true, options: ["Always", "Sometimes", "Never", "Not sure"] }
+        ],
+        [
+          { id: "q22", type: "radio", label: "22. Do you think antibiotic resistance is a serious health problem?", required: true, options: ["Yes", "No", "Not sure"] },
+          { id: "q23", type: "radio", label: "23. Do you think improper use of antibiotics can contribute to antibiotic resistance?", required: true, options: ["Yes", "No", "Not sure"] },
+          { id: "q24", type: "radio", label: "24. Do you think pharmacists can help prevent the misuse of antibiotics?", required: true, options: ["Yes", "No", "Not sure"] },
+          { id: "q25", type: "radio", label: "25. Where do you usually obtain antibiotics when you need them?", required: true, options: ["Retail medical store / Pharmacy", "Hospital pharmacy", "Government healthcare centre", "Online pharmacy", "Other sources", "I have never obtained antibiotics"] }
+        ]
+      ];
+
+      let lang = localStorage.getItem(STORAGE_LANG) || "en";
+      let page = 0;
+      let slideDir = "right";
+      let answers = loadDraft();
+
+      function t() { return UI[lang] || UI.en; }
+      function qLabel(q) { return (Q_TRANSLATIONS[lang] && Q_TRANSLATIONS[lang][q.id]) || q.label; }
+      function optLabel(opt) { return (OPT_TRANSLATIONS[lang] && OPT_TRANSLATIONS[lang][opt]) || opt; }
+
+      function loadDraft() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_DRAFT) || "{}"); } catch { return {}; }
+      }
+      function saveDraft() {
+        localStorage.setItem(STORAGE_DRAFT, JSON.stringify(answers));
+      }
+      function getResponses() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_RESPONSES) || "[]"); } catch { return []; }
+      }
+      function setResponses(list) {
+        localStorage.setItem(STORAGE_RESPONSES, JSON.stringify(list));
+      }
+      function countAnswered() {
+        return SECTIONS.flat().filter(q => (answers[q.id] || "").trim()).length;
+      }
+
+      function setLang(newLang) {
+        lang = newLang;
+        localStorage.setItem(STORAGE_LANG, lang);
+        render(false);
+      }
+
+      function renderHeaderLangBar() {
+        const bar = document.getElementById("headerLangBar");
+        bar.innerHTML = LANGS.map(l =>
+          `<button type="button" class="lang-pill ${l.code === lang ? "active" : ""}" data-lang="${l.code}">${l.label}</button>`
+        ).join("");
+        bar.querySelectorAll(".lang-pill").forEach(btn => {
+          btn.addEventListener("click", () => setLang(btn.dataset.lang));
+        });
+      }
+
+      function renderPosterFallbackSvg(ui) {
+        return `
+          <svg class="poster-svg-fallback" viewBox="0 0 1000 740" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="AMR Awareness Poster">
+            <defs>
+              <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#e8f4fc"/>
+                <stop offset="55%" stop-color="#cce5f8"/>
+                <stop offset="100%" stop-color="#0f2a4a"/>
+              </linearGradient>
+              <linearGradient id="shieldGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#0d9488"/>
+              </linearGradient>
+            </defs>
+            <rect width="1000" height="740" fill="url(#bgGrad)"/>
+            <rect x="28" y="28" width="944" height="684" rx="28" fill="#ffffff" fill-opacity="0.92" stroke="#9bc8ec" stroke-width="3"/>
+            <text x="70" y="105" font-family="system-ui,sans-serif" font-size="24" font-weight="800" fill="#0f2a4a">Bombay Institute of Pharmacy &amp; Research</text>
+            <text x="70" y="138" font-family="system-ui,sans-serif" font-size="19" font-style="italic" fill="#0d9488">Students' Initiative • Public Health Research</text>
+            <text x="70" y="235" font-family="system-ui,sans-serif" font-size="64" font-weight="900" fill="#0f2a4a">AMR AWARENESS</text>
+            <rect x="70" y="260" width="540" height="46" rx="23" fill="#0b3c6d"/>
+            <text x="95" y="290" font-family="system-ui,sans-serif" font-size="22" font-weight="700" fill="#ffffff">${escapeXml(ui.tagline)}</text>
+            <text x="70" y="362" font-family="system-ui,sans-serif" font-size="28" font-weight="700" fill="#10233a">Public Awareness and Practices Regarding</text>
+            <text x="70" y="398" font-family="system-ui,sans-serif" font-size="28" font-weight="700" fill="#10233a">Antibiotic Use and Antibiotic Resistance</text>
+            <g transform="translate(760,180)">
+              <path d="M90 0 L180 38 L180 120 C180 185 138 228 90 250 C42 228 0 185 0 120 L0 38 Z" fill="url(#shieldGrad)"/>
+              <rect x="76" y="65" width="28" height="105" rx="8" fill="#ffffff"/>
+              <rect x="38" y="103" width="104" height="28" rx="8" fill="#ffffff"/>
+            </g>
+            <rect x="70" y="455" width="210" height="115" rx="18" fill="#e6f7f5" stroke="#0d9488" stroke-width="2"/>
+            <text x="175" y="505" text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" font-weight="700" fill="#0f766e">Target</text>
+            <text x="175" y="538" text-anchor="middle" font-family="system-ui,sans-serif" font-size="24" font-weight="900" fill="#0f2a4a">General Public</text>
+            <rect x="300" y="455" width="210" height="115" rx="18" fill="#e6f7f5" stroke="#0d9488" stroke-width="2"/>
+            <text x="405" y="505" text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" font-weight="700" fill="#0f766e">Duration</text>
+            <text x="405" y="538" text-anchor="middle" font-family="system-ui,sans-serif" font-size="24" font-weight="900" fill="#0f2a4a">4–5 Minutes</text>
+            <rect x="530" y="455" width="210" height="115" rx="18" fill="#e6f7f5" stroke="#0d9488" stroke-width="2"/>
+            <text x="635" y="505" text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" font-weight="700" fill="#0f766e">Participation</text>
+            <text x="635" y="538" text-anchor="middle" font-family="system-ui,sans-serif" font-size="24" font-weight="900" fill="#0f2a4a">Voluntary</text>
+            <rect x="760" y="455" width="170" height="115" rx="18" fill="#e6f7f5" stroke="#0d9488" stroke-width="2"/>
+            <text x="845" y="505" text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" font-weight="700" fill="#0f766e">Privacy</text>
+            <text x="845" y="538" text-anchor="middle" font-family="system-ui,sans-serif" font-size="22" font-weight="900" fill="#0f2a4a">Anonymous</text>
+            <rect x="70" y="608" width="860" height="72" rx="16" fill="#0f2a4a"/>
+            <text x="500" y="652" text-anchor="middle" font-family="system-ui,sans-serif" font-size="22" font-weight="700" fill="#fde047">Mr. Omkar M. Pendse (HOD) • Amir Hamja &amp; Shivam Dhramveer Chhjlana</text>
+          </svg>
+        `;
+      }
+
+      function render(shouldScroll = true) {
+        const ui = t();
+        document.getElementById("headerSubtitle").textContent = ui.subtitle;
+        document.getElementById("footerDraftHint").textContent = ui.draftSaved;
+        renderHeaderLangBar();
+
+        const header = document.getElementById("appHeader");
+        const progress = document.getElementById("progressStrip");
+        const stickyNav = document.getElementById("stickyNav");
+        const main = document.getElementById("mainContainer");
+
+        const inSurvey = page >= 1 && page <= 4;
+        header.classList.toggle("in-survey", inSurvey);
+        progress.classList.toggle("visible", inSurvey);
+        stickyNav.classList.toggle("visible", inSurvey);
+
+        if (inSurvey) {
+          const totalAns = countAnswered();
+          const pct = Math.round((totalAns / 25) * 100);
+          document.getElementById("stepCounterText").textContent = ui.stepOf(page, 4);
+          document.getElementById("answeredCounterText").textContent = ui.answeredOf(totalAns, 25);
+          document.getElementById("pctText").textContent = `${pct}%`;
+          document.getElementById("progressFill").style.width = `${pct}%`;
+          document.getElementById("prevBtn").textContent = ui.back;
+          document.getElementById("nextBtn").textContent = page === 4 ? ui.submitBtn : ui.continueBtn;
+        }
+
+        if (page === 0) {
+          main.innerHTML = renderWelcome(ui);
+          bindWelcome();
+        } else if (inSurvey) {
+          main.innerHTML = renderSection(page - 1, ui);
+          bindSection();
+        } else {
+          main.innerHTML = renderThankYou(ui);
+          bindThankYou();
+        }
+
+        if (shouldScroll) {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      }
+
+      function renderWelcome(ui) {
+        const langGrid = LANGS.map(l =>
+          `<button type="button" class="lang-card-btn ${l.code === lang ? "active" : ""}" data-lang="${l.code}">${l.label}<span class="sub-lang">${l.sub}</span></button>`
+        ).join("");
+
+        return `
+          <section class="poster-stage" aria-label="AMR Awareness Welcome">
+            <div class="lang-card">
+              <div class="lang-grid">${langGrid}</div>
+            </div>
+
+            <div class="poster-frame">
+              <img
+                src="1000081708_3.webp"
+                alt="AMR Awareness Full Poster"
+                class="poster-img"
+                id="posterImg"
+                decoding="async"
+                onerror="this.style.display='none'; document.getElementById('posterSvgFallback').style.display='block';"
+              />
+              <div id="posterSvgFallback" style="display:none;">${renderPosterFallbackSvg(ui)}</div>
+            </div>
+
+            <div class="poster-cta-wrap">
+              <button type="button" class="poster-start-btn" id="startSurveyBtn" data-action="start-survey">${ui.startSurvey} &rarr;</button>
+            </div>
+
+            <div class="org-card">
+              <p><span class="org-gold">${ui.orgInitiated}</span></p>
+              <p>${ui.orgTeam}</p>
+              <p>${ui.orgCollege}</p>
+            </div>
+          </section>
+        `;
+      }
+
+      function bindWelcome() {
+        document.querySelectorAll(".lang-card-btn").forEach(btn => {
+          btn.addEventListener("click", () => setLang(btn.dataset.lang));
+        });
+        const startBtn = document.getElementById("startSurveyBtn");
+        if (startBtn) {
+          startBtn.addEventListener("click", goToSectionA);
+        }
+      }
+
+      function goToSectionA() {
+        slideDir = "right";
+        page = 1;
+        render(true);
+      }
+
+      // Event delegation fallback on mainContainer so Start Survey always works
+      document.getElementById("mainContainer").addEventListener("click", e => {
+        const target = e.target.closest('[data-action="start-survey"]');
+        if (target) goToSectionA();
+      });
+
+      function renderSection(secIdx, ui) {
+        const [secTitle, secDesc] = ui.secTitles[secIdx];
+        const qs = SECTIONS[secIdx];
+        const animClass = slideDir === "right" ? "step-enter-right" : "step-enter-left";
+
+        const introHtml = secIdx === 0
+          ? `<div class="card welcome-anim" style="background:#f0f9ff;border-color:#bae6fd;color:#0c4a6e;font-size:0.92rem;">${ui.introBanner}</div>`
+          : "";
+
+        const qHtml = qs.map(q => {
+          const val = answers[q.id] || "";
+          const reqMark = q.required
+            ? `<span class="req-star">*</span>`
+            : `<span class="opt-tag">${ui.optional}</span>`;
+
+          if (q.type === "text" || q.type === "pin") {
+            const ph = ui[q.phKey] || "";
+            const inputMode = q.type === "pin" ? `inputmode="numeric" maxlength="6"` : "";
+            const errText = q.type === "pin" ? ui.pinErr : ui.requiredErr;
+            return `
+              <div class="q-card" id="card_${q.id}">
+                <div class="q-title">${qLabel(q)} ${reqMark}</div>
+                <input type="text" class="text-input" data-qid="${q.id}" value="${escapeAttr(val)}" placeholder="${escapeAttr(ph)}" ${inputMode} />
+                <div class="err-msg">${errText}</div>
+              </div>
+            `;
+          }
+
+          const optsHtml = q.options.map(opt => {
+            const active = val === opt;
+            return `
+              <button type="button" class="opt-btn ${active ? "selected" : ""}" data-qid="${q.id}" data-val="${escapeAttr(opt)}">
+                <span>${optLabel(opt)}</span>
+                <span class="opt-check">${active ? "✓" : ""}</span>
+              </button>
+            `;
+          }).join("");
+
+          return `
+            <div class="q-card" id="card_${q.id}">
+              <div class="q-title">${qLabel(q)} ${reqMark}</div>
+              <div class="options-grid">${optsHtml}</div>
+              <div class="err-msg">${ui.requiredErr}</div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div class="${animClass}">
+            <div class="section-banner">
+              <h2>${secTitle}</h2>
+              <p>${secDesc}</p>
+            </div>
+            ${introHtml}
+            ${qHtml}
+          </div>
+        `;
+      }
+
+      function bindSection() {
+        document.querySelectorAll(".opt-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const qid = btn.dataset.qid;
+            answers[qid] = btn.dataset.val;
+            saveDraft();
+            const card = document.getElementById("card_" + qid);
+            card.classList.remove("invalid");
+            card.querySelectorAll(".opt-btn").forEach(b => {
+              const active = b.dataset.val === answers[qid];
+              b.classList.toggle("selected", active);
+              b.querySelector(".opt-check").textContent = active ? "✓" : "";
+            });
+            updateCountersOnly();
+          });
+        });
+
+        document.querySelectorAll("input.text-input[data-qid]").forEach(inp => {
+          inp.addEventListener("input", () => {
+            const qid = inp.dataset.qid;
+            let v = inp.value;
+            if (qid === "q7") v = v.replace(/\D/g, "").slice(0, 6);
+            inp.value = v;
+            answers[qid] = v;
+            saveDraft();
+            document.getElementById("card_" + qid).classList.remove("invalid");
+            updateCountersOnly();
+          });
+        });
+      }
+
+      function updateCountersOnly() {
+        const ui = t();
+        const totalAns = countAnswered();
+        document.getElementById("answeredCounterText").textContent = ui.answeredOf(totalAns, 25);
+        document.getElementById("progressFill").style.width = `${Math.round((totalAns / 25) * 100)}%`;
+      }
+
+      function validateCurrentSection() {
+        const qs = SECTIONS[page - 1];
+        let firstInvalid = null;
+        for (const q of qs) {
+          const card = document.getElementById("card_" + q.id);
+          const val = (answers[q.id] || "").trim();
+          let ok = true;
+          if (q.required && !val) ok = false;
+          if (q.type === "pin" && val && !/^\d{6}$/.test(val)) ok = false;
+          card.classList.toggle("invalid", !ok);
+          if (!ok && !firstInvalid) firstInvalid = card;
+        }
+        if (firstInvalid) {
+          firstInvalid.scrollIntoView({ behavior: "smooth", block: "center" });
+          return false;
+        }
+        return true;
+      }
+
+      function renderThankYou(ui) {
+        return `
+          <div class="card welcome-anim" style="text-align:center;">
+            <div class="tick-hero">✓</div>
+            <h2 style="margin:0 0 6px;color:var(--navy);">${ui.tyTitle}</h2>
+            <p style="margin:0;color:var(--muted);">${ui.tySub}</p>
+          </div>
+
+          <div class="card welcome-anim" style="animation-delay:80ms">
+            <h3 style="margin:0 0 8px;color:var(--navy);font-size:1rem;">${ui.learnTitle}</h3>
+            <ul class="tick-list">
+              ${ui.learnings.map(l => `<li><span class="tick-badge">✓</span><span>${l}</span></li>`).join("")}
+            </ul>
+          </div>
+
+          <div class="pledge-box welcome-anim" style="animation-delay:140ms">
+            <div style="font-weight:800;color:var(--teal-dark);margin-bottom:4px;">🛡️ ${ui.pledgeTitle}</div>
+            <div style="font-size:0.9rem;color:var(--text);">${ui.pledgeText}</div>
+          </div>
+
+          <button type="button" class="whatsapp-btn" id="waShareBtn">${ui.whatsappBtn}</button>
+          <button type="button" class="btn-secondary" style="width:100%;margin-bottom:16px;" id="submitAnotherBtn">${ui.submitAnother}</button>
+
+          <div class="org-card">
+            <p><span class="org-gold">${ui.orgInitiated}</span></p>
+            <p>${ui.orgTeam}</p>
+            <p>${ui.orgCollege}</p>
+          </div>
+        `;
+      }
+
+      function bindThankYou() {
+        document.getElementById("waShareBtn").addEventListener("click", () => {
+          const url = window.location.href;
+          const msg = encodeURIComponent(`Take this short public awareness survey on Antibiotic Use & AMR (9 Indian languages, anonymous): ${url}`);
+          window.open(`https://wa.me/?text=${msg}`, "_blank", "noopener");
+        });
+        document.getElementById("submitAnotherBtn").addEventListener("click", () => {
+          answers = {};
+          saveDraft();
+          slideDir = "left";
+          page = 0;
+          render(true);
+        });
+      }
+
+      function launchConfetti() {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const layer = document.getElementById("confettiLayer");
+        const colors = ["#0d9488", "#0f2a4a", "#14b8a6", "#38bdf8", "#f59e0b"];
+        layer.innerHTML = "";
+        for (let i = 0; i < 36; i++) {
+          const piece = document.createElement("div");
+          piece.className = "confetti-piece";
+          piece.style.left = `${Math.random() * 100}%`;
+          piece.style.background = colors[i % colors.length];
+          piece.style.animationDelay = `${Math.random() * 0.45}s`;
+          layer.appendChild(piece);
+        }
+        setTimeout(() => { layer.innerHTML = ""; }, 2400);
+      }
+
+      async function submitSurvey() {
+        if (!validateCurrentSection()) return;
+        const record = {
+          submitted_at: new Date().toISOString(),
+          language: lang,
+          ...answers
+        };
+        const list = getResponses();
+        list.push(record);
+        setResponses(list);
+
+        const webhook = localStorage.getItem(STORAGE_WEBHOOK) || "";
+        if (webhook) {
+          try {
+            await fetch(webhook, {
+              method: "POST",
+              mode: "no-cors",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify(record)
+            });
+          } catch {}
+        }
+
+        localStorage.removeItem(STORAGE_DRAFT);
+        answers = {};
+        page = 5;
+        render(true);
+        launchConfetti();
+      }
+
+      document.getElementById("prevBtn").addEventListener("click", () => {
+        if (page > 1) {
+          slideDir = "left";
+          page--;
+          render(true);
+        } else {
+          slideDir = "left";
+          page = 0;
+          render(true);
+        }
+      });
+
+      document.getElementById("nextBtn").addEventListener("click", () => {
+        if (page < 4) {
+          if (!validateCurrentSection()) return;
+          slideDir = "right";
+          page++;
+          render(true);
+        } else {
+          submitSurvey();
+        }
+      });
+
+      // Admin Modal Logic
+      const adminModal = document.getElementById("adminModal");
+      let clearArmed = false;
+
+      function setAdminNotice(msg) {
+        document.getElementById("adminNotice").textContent = msg;
+      }
+
+      document.getElementById("openAdminBtn").addEventListener("click", () => {
+        adminModal.classList.add("open");
+        document.getElementById("adminAuthView").style.display = "block";
+        document.getElementById("adminDashView").style.display = "none";
+        document.getElementById("changePinBox").style.display = "none";
+        document.getElementById("adminAuthMsg").textContent = "";
+        document.getElementById("adminPinInput").value = "";
+        clearArmed = false;
+      });
+      document.getElementById("closeAdminBtn").addEventListener("click", () => adminModal.classList.remove("open"));
+
+      document.getElementById("unlockAdminBtn").addEventListener("click", () => {
+        const savedPin = localStorage.getItem(STORAGE_PIN) || "2026";
+        if (document.getElementById("adminPinInput").value === savedPin) {
+          document.getElementById("adminAuthView").style.display = "none";
+          document.getElementById("adminDashView").style.display = "block";
+          document.getElementById("webhookUrlInput").value = localStorage.getItem(STORAGE_WEBHOOK) || "";
+          setAdminNotice("");
+          renderAdminStats();
+        } else {
+          document.getElementById("adminAuthMsg").textContent = "Incorrect PIN.";
+        }
+      });
+
+      function renderAdminStats() {
+        const rows = getResponses();
+        const cities = new Set(rows.map(r => (r.q6 || "").trim().toLowerCase()).filter(Boolean));
+        document.getElementById("adminKpis").innerHTML = `
+          <div class="kpi-card"><div class="kpi-val">${rows.length}</div><div class="kpi-lbl">Total Responses</div></div>
+          <div class="kpi-card"><div class="kpi-val">${cities.size}</div><div class="kpi-lbl">Unique Cities</div></div>
+        `;
+        const counts = {};
+        rows.forEach(r => { const k = r.q1 || "Unspecified"; counts[k] = (counts[k] || 0) + 1; });
+        const max = Math.max(1, ...Object.values(counts));
+        document.getElementById("adminBreakdowns").innerHTML = `<h4 style="margin:12px 0 6px;">Age Group Breakdown</h4>` +
+          Object.entries(counts).map(([k, v]) => `
+            <div class="bar-row">
+              <div class="bar-meta"><span>${k}</span><span>${v}</span></div>
+              <div class="bar-bg"><div class="bar-fill" style="width:${(v / max) * 100}%"></div></div>
+            </div>
+          `).join("");
+      }
+
+      document.getElementById("saveWebhookBtn").addEventListener("click", () => {
+        localStorage.setItem(STORAGE_WEBHOOK, document.getElementById("webhookUrlInput").value.trim());
+        setAdminNotice("Webhook URL saved.");
+      });
+
+      document.getElementById("exportCsvBtn").addEventListener("click", () => {
+        const rows = getResponses();
+        if (!rows.length) return setAdminNotice("No responses to export.");
+        const cols = ["submitted_at", "language", ...SECTIONS.flat().map(q => q.id)];
+        const csvLines = [
+          cols.join(","),
+          ...rows.map(r => cols.map(c => `"${String(r[c] || "").replace(/"/g, '""')}"`).join(","))
+        ];
+        const blob = new Blob(["\uFEFF" + csvLines.join("\n")], { type: "text/csv;charset=utf-8;" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "amr_survey_responses.csv";
+        a.click();
+        setAdminNotice("CSV downloaded.");
+      });
+
+      document.getElementById("exportJsonBtn").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(getResponses(), null, 2)], { type: "application/json" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "amr_survey_responses.json";
+        a.click();
+        setAdminNotice("JSON downloaded.");
+      });
+
+      document.getElementById("importJsonBtn").addEventListener("click", () => document.getElementById("importJsonFile").click());
+      document.getElementById("importJsonFile").addEventListener("change", e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const incoming = JSON.parse(reader.result);
+            if (!Array.isArray(incoming)) return setAdminNotice("Invalid JSON format.");
+            const merged = [...getResponses(), ...incoming];
+            setResponses(merged);
+            renderAdminStats();
+            setAdminNotice(`Merged ${incoming.length} records.`);
+          } catch { setAdminNotice("Could not parse JSON."); }
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById("changePinBtn").addEventListener("click", () => {
+        const box = document.getElementById("changePinBox");
+        box.style.display = box.style.display === "none" ? "block" : "none";
+      });
+
+      document.getElementById("savePinBtn").addEventListener("click", () => {
+        const nextPin = document.getElementById("newPinInput").value.trim();
+        if (nextPin.length >= 4) {
+          localStorage.setItem(STORAGE_PIN, nextPin);
+          document.getElementById("newPinInput").value = "";
+          document.getElementById("changePinBox").style.display = "none";
+          setAdminNotice("Admin PIN updated.");
+        } else {
+          setAdminNotice("PIN must be at least 4 characters.");
+        }
+      });
+
+      document.getElementById("clearDataBtn").addEventListener("click", () => {
+        if (!clearArmed) {
+          clearArmed = true;
+          setAdminNotice("Click Clear Data again to permanently delete all local responses.");
+          return;
+        }
+        clearArmed = false;
+        localStorage.removeItem(STORAGE_RESPONSES);
+        renderAdminStats();
+        setAdminNotice("Local responses cleared.");
+      });
+
+      function escapeAttr(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+      }
+      function escapeXml(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      render(false);
+    })();
+  </script>
+</body>
+</html>
+```
