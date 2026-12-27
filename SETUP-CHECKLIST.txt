@@ -1,0 +1,14 @@
+AMR AWARENESS SURVEY — FINAL SETUP CHECKLIST
+
+[x] Add the supplied Supabase Project URL to config.js (normalized base URL, without /rest/v1/)
+[x] Add the supplied Supabase Publishable Key to config.js (verify against Supabase dashboard)
+[ ] Review and run the updated sql/supabase-migration.sql in the intended Supabase project (requires d1-d4 (age, gender, occupation, free-text location) and q1-q20)
+[ ] Create the designated admin account in Supabase Authentication
+[ ] Set app_metadata.role = amr_admin using the SQL comment at the bottom of the migration
+[ ] Disable public sign-ups if they are not needed
+[ ] Publish index.html, config.js, and assets/ at the GitHub Pages repository root
+[ ] Test that a blank-location response is blocked and a complete response with location is stored in amr_survey_responses
+[ ] Test admin sign-in, demographics/question charts, search, and CSV export
+[ ] Ask fluent speakers to review all nine language translations and the language switcher before public launch
+
+Never add a service_role/secret key to config.js or any browser-side file.
