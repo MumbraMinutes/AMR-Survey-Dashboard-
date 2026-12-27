@@ -1,0 +1,11 @@
+BEFORE PUBLIC LAUNCH
+[ ] Run supabase-schema.sql in Supabase SQL Editor.
+[ ] Disable public user sign-ups.
+[ ] Create a dedicated admin Auth user.
+[ ] Set trusted app_metadata role to amr_admin using a secure admin method.
+[ ] Test anonymous insert succeeds.
+[ ] Test anonymous select fails.
+[ ] Test non-admin authenticated select fails.
+[ ] Test designated admin sign-in and cloud dashboard.
+[ ] Submit one test response and confirm it appears in Supabase.
+[ ] Check all nine languages; question/option translations remain incomplete outside Hindi and Marathi.
