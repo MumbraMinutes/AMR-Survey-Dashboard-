@@ -1,0 +1,15 @@
+AMR AWARENESS SURVEY — RELEASE REVIEW
+
+- Required answers: d1 age, d2 gender, d3 occupation, d4 single free-text residential location, plus q1-q20 (24 required answers total).
+- Location example: Mumbra, Thane, Maharashtra. Do not request house number or exact address.
+- Nine languages retained; quick chips: English, Bengali, Hindi, Marathi; remaining languages in More.
+- Consent remains a simple required checkbox before survey start.
+- Admin access remains discreet in the footer and protected with Supabase Auth plus app_metadata.role = amr_admin; database RLS remains the security boundary.
+- Admin dashboard supports paginated reads, analytics, search, CSV and JSON exports.
+- Historical d1-d5 rows are mapped for display as d1 age, d2 gender, old d4 occupation, old d5 location. Existing database rows are not modified by this frontend mapping.
+- Welcome page has a lightweight AMR capsule animation and respects reduced-motion settings.
+- Amir Hamja and Mr. Omkar M. Pendse LinkedIn links are added. Shivam’s URL placeholder is documented in LINKEDIN-EDIT-GUIDE.txt.
+- Poster asset is preserved unchanged.
+- IMPORTANT: config.js contains placeholders. Add the CURRENT Supabase Project URL and Publishable Key before publishing. Never use a service_role/secret key in browser code.
+- The updated SQL migration must be reviewed/run in the intended Supabase project. Then test a real complete submission and Admin login before public distribution.
+- Translations are included as drafts; fluent speakers should proofread all nine languages before large-scale public launch.
