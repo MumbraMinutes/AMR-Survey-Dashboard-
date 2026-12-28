@@ -1,0 +1,6 @@
+[ ] Poster visible
+[ ] One test response reaches Supabase
+[ ] Admin login (footer) works
+[ ] Charts, filters, CSV, JSON, PNG, SVG work
+[ ] Signed-out users cannot read responses
+[ ] Fluent speakers review translations
