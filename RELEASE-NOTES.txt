@@ -1,0 +1,2 @@
+Fixed occupation/location labels in 8 languages.
+Added Shivam LinkedIn link, language cards, smaller poster, dashboard date/language filters (charts and summary only; exports include all rows), sample size on charts.
